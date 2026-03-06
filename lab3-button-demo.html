@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>HCI Button Interaction Demo</title>
+
+<style>
+
+body{
+font-family: Arial;
+padding: 30px;
+}
+
+button{
+padding:12px 24px;
+margin:10px;
+border:none;
+background:#007bff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+#status{
+margin-top:15px;
+font-weight:bold;
+}
+
+#counter{
+margin-top:10px;
+color:#555;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>HCI Button Interaction Demo</h2>
+
+<button id="actionBtn" onclick="processAction()">
+Process Data
+</button>
+
+<button onclick="resetAction()">
+Reset
+</button>
+
+<div id="status">
+Status: Waiting for action
+</div>
+
+<div id="counter">
+Click count: 0 / 3
+</div>
+
+<script>
+
+let count = 0;
+
+function processAction(){
+
+count++;
+
+document.getElementById("counter").innerText =
+"Click count: " + count + " / 3";
+
+if(count < 3){
+
+document.getElementById("status").innerText =
+"Processing successful";
+
+}
+
+else{
+
+document.getElementById("status").innerText =
+"Limit reached";
+
+document.getElementById("actionBtn").disabled = true;
+
+}
+
+}
+
+function resetAction(){
+
+count = 0;
+
+document.getElementById("actionBtn").disabled = false;
+
+document.getElementById("status").innerText =
+"System reset";
+
+document.getElementById("counter").innerText =
+"Click count: 0 / 3";
+
+}
+
+</script>
+
+</body>
+
+</html>
